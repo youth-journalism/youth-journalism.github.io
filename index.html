@@ -29,7 +29,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .top{border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
 .top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:6px}
 .mast{padding:22px 0 16px;text-align:center;border-bottom:3px double var(--ink)}
-.mast h1{font-size:clamp(32px,6vw,50px);font-weight:900;letter-spacing:.08em;line-height:1.1}
+.mast h1{font-size:clamp(32px,6vw,50px);font-weight:900;letter-spacing:.08em;line-height:1.1;white-space:nowrap}
+@media(max-width:600px){.mast h1{font-size:min(8vw,40px);letter-spacing:.02em}header.mast p{font-size:min(3.4vw,14px);white-space:nowrap}}
 .mast p{margin:6px 0 0;font-size:14px;color:var(--sub)}
 .nav{background:var(--navy);position:sticky;top:0;z-index:5}
 .nav .wrap{display:flex;gap:0;flex-wrap:wrap}
@@ -323,6 +324,7 @@ $("tipForm").addEventListener("submit",e=>{
 });
 $("again").addEventListener("click",()=>{$("tipForm").reset();$("bodyLen").textContent="0 / 800字";$("nameReq").textContent="必須";$("tipForm").hidden=false;$("done").hidden=true});
 
+const byId=i=>CANDS.find(c=>c.i===i);
 function renderVote(){
   const tot=CANDS.reduce((s,c)=>s+c.v,0),max=Math.max(...CANDS.map(c=>c.v));
   $("cands").innerHTML=CANDS.map((c,k)=>{const on=picks.includes(c.i);return `
@@ -331,13 +333,13 @@ function renderVote(){
      <div class="bar"><i style="width:${(c.v/max*100).toFixed(1)}%"></i></div><div class="pct">${c.v.toLocaleString()}票（${(c.v/tot*100).toFixed(1)}%）</div></div>
     <button class="vbtn" data-i="${c.i}" aria-pressed="${on}">${on?"投票済み":"投票する"}</button></div>`}).join("");
   $("left").textContent=3-picks.length;
-  $("mine").innerHTML=picks.map(i=>`<li>${esc(CANDS[i].t)}</li>`).join("");
+  $("mine").innerHTML=picks.map(i=>`<li>${esc(byId(i).t)}</li>`).join("");
 }
 $("cands").addEventListener("click",e=>{
-  const b=e.target.closest(".vbtn");if(!b)return;const c=CANDS[+b.dataset.i];
+  const b=e.target.closest(".vbtn");if(!b)return;const c=byId(+b.dataset.i);
   if(picks.includes(c.i)){picks=picks.filter(x=>x!==c.i);c.v--}
   else if(picks.length<3){picks.push(c.i);c.v++}
-  CANDS.sort((a,b)=>b.v-a.v);renderVote();
+  renderVote();
 });
 
 function count(){$("newCnt").textContent=tips.filter(t=>t.st==="新着").length}
