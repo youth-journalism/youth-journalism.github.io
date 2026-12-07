@@ -266,7 +266,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}
 </main>
 
 <style>footer{background:var(--navy);color:#dfe6f2;padding:20px 0;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}</style>
-<footer><div class="wrap"><span>ユース・ジャーナリズム テーマ提案サイト（プロトタイプ）</span><span>チームはまべあ｜早稲田大学 企業連携ワークショップ</span></div></footer>
+<footer><div class="wrap"><span>ユース・ジャーナリズム テーマ提案サイト</span><span>読売新聞 改造案（学生チームはまべあによる提案）</span></div></footer>
 
 <script>
 {
@@ -335,13 +335,13 @@ $("again").addEventListener("click",()=>{$("tipForm").reset();$("bodyLen").textC
 
 const byId=i=>CANDS.find(c=>c.i===i);
 function renderVote(){
-  const tot=CANDS.reduce((s,c)=>s+c.v,0),max=Math.max(...CANDS.map(c=>c.v));
+  const tot=CANDS.reduce((s,c)=>s+c.v,0);
   const list=[...CANDS].sort((a,b)=>b.v-a.v||a.i-b.i);
   $("tot").textContent=tot.toLocaleString();
   $("cands").innerHTML=list.map((c,k)=>{const on=picks.includes(c.i);return `
    <div class="cand"><div class="n">${k+1}</div>
     <div><h4>${esc(c.t)}</h4><div class="m">${esc(c.p)}・${esc(c.c)}</div>
-     <div class="bar"><i style="width:${(c.v/max*100).toFixed(1)}%"></i></div><div class="pct">${c.v.toLocaleString()}票（${(c.v/tot*100).toFixed(1)}%）</div></div>
+     <div class="bar"><i style="width:${(c.v/tot*100).toFixed(1)}%"></i></div><div class="pct">${c.v.toLocaleString()}票（${(c.v/tot*100).toFixed(1)}%）</div></div>
     <button class="vbtn" data-i="${c.i}" aria-pressed="${on}">${on?"投票済み":"投票する"}</button></div>`}).join("");
   $("left").textContent=3-picks.length;
   $("mine").innerHTML=picks.map(i=>`<li>${esc(byId(i).t)}</li>`).join("");
