@@ -56,11 +56,14 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .kicker{display:inline-block;color:var(--red);font-weight:700;font-size:14px;border-bottom:2px solid var(--red);margin-bottom:12px}
 .lead h2{font-size:clamp(28px,4.6vw,44px);font-weight:900}
 .lead p{max-width:660px;margin:14px 0 0;color:var(--sub)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px;border-top:3px solid var(--navy);border-bottom:1px solid var(--line)}
-.steps div{padding:12px 14px;border-right:1px solid var(--line);font-size:14px}
-.steps div:last-child{border-right:0}
-.steps b{display:block;font-family:"Noto Serif JP",serif;font-size:17px;color:var(--blue)}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps div{border-bottom:1px solid var(--line)}}
+.steps{display:flex;align-items:stretch;list-style:none;padding:0;margin:28px 0 0}
+.steps li{flex:1 1 0;position:relative;background:var(--paper);border-top:3px solid var(--navy);padding:14px 12px 16px;margin-right:26px;font-size:14px;line-height:1.55}
+.steps li:last-child{margin-right:0;border-top-color:var(--red)}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;transform:translateY(-50%);border-style:solid;border-width:10px 0 10px 14px;border-color:transparent transparent transparent var(--navy)}
+.steps .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px/1 "Noto Serif JP",serif;margin-bottom:8px}
+.steps li:last-child .no{background:var(--red)}
+.steps b{display:block;font-family:"Noto Serif JP",serif;font-size:17px;color:var(--blue);margin-bottom:2px}
+@media(max-width:760px){.steps{flex-direction:column}.steps li{margin:0 0 30px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center}.steps .no{grid-row:span 2;margin:0}.steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%);border-width:14px 10px 0 10px;border-color:var(--navy) transparent transparent transparent}}
 .sec{padding:30px 0 44px}
 .h{font-size:24px;padding-left:12px;border-left:6px solid var(--navy);margin-bottom:20px}
 .note{font-size:13px;color:var(--sub)}
@@ -69,15 +72,15 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 <section class="view" id="v-post"><div class="wrap">
   <div class="lead">
     <span class="kicker">学生の方へ</span>
-    <h2>あなたの「なぜ？」を、<br>記者と一緒に一年かけて調べる。</h2>
+    <h2>あなたの「なぜ？」を、<br>記者と一緒に調べる。</h2>
     <p>地元で起きている変化、通学路の危なさ、大学やバイト先の違和感。調べてほしいテーマを提案してください。記者が候補を選び、投票で決まったテーマを、若手記者と提案した学生がバディを組んで調査します。</p>
-    <div class="steps" aria-label="提案から掲載までの流れ">
-      <div><b>1 提案</b>学生がテーマを送る</div>
-      <div><b>2 記者が選定</b>候補を10本に絞る</div>
-      <div><b>3 投票</b>Xと本サイトで公開投票</div>
-      <div><b>4 バディ調査</b>記者と学生で約1年</div>
-      <div><b>5 掲載</b>毎週日曜の特集面</div>
-    </div>
+    <ol class="steps" aria-label="提案から掲載までの流れ">
+      <li><span class="no">1</span><b>提案</b>学生がテーマを送る</li>
+      <li><span class="no">2</span><b>記者が選定</b>候補を10本に絞る</li>
+      <li><span class="no">3</span><b>投票</b>Xと本サイトで公開投票</li>
+      <li><span class="no">4</span><b>バディ調査</b>記者と学生で約1年</li>
+      <li><span class="no">5</span><b>掲載</b>毎週日曜の特集面</li>
+    </ol>
   </div>
 
 <style>
@@ -147,6 +150,9 @@ fieldset{border:0;padding:0;margin:0 0 22px}
 <style>
 .vgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
 @media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.total{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;border-top:3px solid var(--navy);border-bottom:1px solid var(--line);padding:10px 0 12px;margin-bottom:12px}
+.total b{font-family:"Noto Serif JP",serif;font-size:clamp(28px,4vw,36px);font-weight:900;color:var(--blue);line-height:1}
+.total span{font-size:14px;color:var(--sub)}.total span:first-child{font-weight:700;color:var(--ink);font-size:15px}
 .cand{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start}
 .cand .n{font-family:"Noto Serif JP",serif;font-size:28px;font-weight:900;color:var(--blue);line-height:1}
 .cand h4{margin:0 0 4px;font-size:18px;font-family:"Noto Serif JP",serif;line-height:1.4}
@@ -169,6 +175,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}
   </div>
   <div class="sec vgrid">
     <div>
+      <div class="total" aria-live="polite"><span>総投票数</span><b id="tot"></b><span>票（10テーマの合計・得票順）</span></div>
       <div class="note" style="margin-bottom:8px">表示しているテーマと票数は説明用のサンプルです。</div>
       <div id="cands"></div>
     </div>
@@ -279,13 +286,13 @@ let tips=[
 const CANDS=[
  ["なぜ地方のバス路線は減り続けるのか","秋田県","地域・まちづくり",1842],
  ["ホームドアの設置順は誰が決めているのか","東京都","交通・安全",1610],
- ["豪雨のたびに冠水する通学路","福岡県","防災・環境",138874],
- ["地方の病院から産科が消えていく","島根県","地域・まちづくり",127540],
+ ["豪雨のたびに冠水する通学路","福岡県","防災・環境",1388],
+ ["地方の病院から産科が消えていく","島根県","地域・まちづくり",1275],
  ["奨学金の返済に追われる20代","全国","教育・大学",1190],
  ["観光客が増えた町で家賃が上がる","京都府","地域・まちづくり",962],
  ["高校の部活動、地域移行は進んでいるか","長野県","教育・大学",874],
  ["空き家が増える住宅団地のいま","北海道","地域・まちづくり",731],
- ["外国人技能実習生が働く漁港","愛媛県","働き方",65540],
+ ["外国人技能実習生が働く漁港","愛媛県","働き方",655],
  ["海ごみはどこから流れ着くのか","沖縄県","防災・環境",540]
 ].map(([t,p,c,v],i)=>({i,t,p,c,v}));
 let picks=[],fSt="すべて";
@@ -329,7 +336,9 @@ $("again").addEventListener("click",()=>{$("tipForm").reset();$("bodyLen").textC
 const byId=i=>CANDS.find(c=>c.i===i);
 function renderVote(){
   const tot=CANDS.reduce((s,c)=>s+c.v,0),max=Math.max(...CANDS.map(c=>c.v));
-  $("cands").innerHTML=CANDS.map((c,k)=>{const on=picks.includes(c.i);return `
+  const list=[...CANDS].sort((a,b)=>b.v-a.v||a.i-b.i);
+  $("tot").textContent=tot.toLocaleString();
+  $("cands").innerHTML=list.map((c,k)=>{const on=picks.includes(c.i);return `
    <div class="cand"><div class="n">${k+1}</div>
     <div><h4>${esc(c.t)}</h4><div class="m">${esc(c.p)}・${esc(c.c)}</div>
      <div class="bar"><i style="width:${(c.v/max*100).toFixed(1)}%"></i></div><div class="pct">${c.v.toLocaleString()}票（${(c.v/tot*100).toFixed(1)}%）</div></div>
