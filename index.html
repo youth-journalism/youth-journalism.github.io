@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ユース・ジャーナリズム テーマ提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=swap">
+<style>
+/* VOICE: 全国紙のデジタル版。落ち着いて、硬く、信頼できる
+   IDEA: 新聞の題字・段組み・罫線を持つ「ユース・ジャーナリズム面」のウェブ版
+   PICTURE: 投稿フォーム／投票ボード／記者デスクそのもの
+   COLOUR and TYPE: 白い紙、墨、紺の帯、朱の差し色。見出しは明朝、本文は Noto Sans JP
+   LAYOUT: 日付帯 → 題字 → 紺のカテゴリ帯 → 1カラムの紙面 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#1a1a1a,#ebe9e4);--sub:light-dark(#5e6268,#a6a9ae);--line:light-dark(#d6d8dc,#34373c);--paper:light-dark(#f5f6f8,#1a1d21);--navy:#0d3b7c;--blue:light-dark(#0d3b7c,#8fb0e8);--red:light-dark(#c8102e,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;line-height:1.3;text-wrap:balance;margin:0;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:6px}
+.mast{padding:22px 0 16px;text-align:center;border-bottom:3px double var(--ink)}
+.mast h1{font-size:clamp(32px,6vw,50px);font-weight:900;letter-spacing:.08em;line-height:1.1}
+.mast p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.nav{background:var(--navy);position:sticky;top:0;z-index:5}
+.nav .wrap{display:flex;gap:0;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;border-bottom:4px solid transparent}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a[aria-current=page]{border-bottom-color:var(--red);background:rgba(255,255,255,.12)}
+.nav .cnt{background:var(--red);color:#fff;font-size:12px;border-radius:3px;padding:0 6px;margin-left:6px;line-height:1.6}
+</style>
+<header class="mast"><div class="wrap">
+  <h1>ユース・ジャーナリズム</h1>
+  <p>学生が問いを出し、記者が調べる。テーマ提案サイト</p>
+</div></header>
+<nav class="nav" aria-label="メニュー"><div class="wrap">
+  <a href="#post" data-v="post">テーマを提案</a>
+  <a href="#vote" data-v="vote">今期の投票</a>
+  <a href="#desk" data-v="desk">記者デスク<span class="cnt" id="newCnt">0</span></a>
+  <a href="#about" data-v="about">しくみ</a>
+</div></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.lead{padding:36px 0 26px;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;color:var(--red);font-weight:700;font-size:14px;border-bottom:2px solid var(--red);margin-bottom:12px}
+.lead h2{font-size:clamp(28px,4.6vw,44px);font-weight:900}
+.lead p{max-width:660px;margin:14px 0 0;color:var(--sub)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px;border-top:3px solid var(--navy);border-bottom:1px solid var(--line)}
+.steps div{padding:12px 14px;border-right:1px solid var(--line);font-size:14px}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-family:"Noto Serif JP",serif;font-size:17px;color:var(--blue)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps div{border-bottom:1px solid var(--line)}}
+.sec{padding:30px 0 44px}
+.h{font-size:24px;padding-left:12px;border-left:6px solid var(--navy);margin-bottom:20px}
+.note{font-size:13px;color:var(--sub)}
+</style>
+<main>
+<section class="view" id="v-post"><div class="wrap">
+  <div class="lead">
+    <span class="kicker">学生の方へ</span>
+    <h2>あなたの「なぜ？」を、<br>記者と一緒に一年かけて調べる。</h2>
+    <p>地元で起きている変化、通学路の危なさ、大学やバイト先の違和感。調べてほしいテーマを提案してください。記者が候補を選び、投票で決まったテーマを、若手記者と提案した学生がバディを組んで調査します。</p>
+    <div class="steps" aria-label="提案から掲載までの流れ">
+      <div><b>1 提案</b>学生がテーマを送る</div>
+      <div><b>2 記者が選定</b>候補を10本に絞る</div>
+      <div><b>3 投票</b>Xと本サイトで公開投票</div>
+      <div><b>4 バディ調査</b>記者と学生で約1年</div>
+      <div><b>5 掲載</b>毎週日曜の特集面</div>
+    </div>
+  </div>
+
+<style>
+form{max-width:700px}
+.f{margin-bottom:22px}
+.f>label,.f>legend{display:block;font-weight:700;margin-bottom:6px}
+.f small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.req{background:var(--red);color:#fff;font-size:12px;padding:0 6px;border-radius:2px;margin-left:8px;white-space:nowrap;font-weight:500}
+input[type=text],input[type=email],select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:3px;background:var(--bg);min-height:48px}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:2px solid var(--navy);outline-offset:-1px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.chips input{accent-color:var(--navy)}
+.chips label:has(input:checked){border-color:var(--navy);background:var(--navy);color:#fff}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.mode{grid-template-columns:minmax(0,1fr)}}
+.mode label{border:1px solid var(--line);border-top:3px solid var(--line);padding:14px;cursor:pointer;display:block}
+.mode label:has(input:checked){border-top-color:var(--red);background:var(--paper)}
+.mode b{display:flex;gap:8px;align-items:center}.mode span{font-size:13px;color:var(--sub);display:block;margin-top:4px}
+.mode input{accent-color:var(--red);width:18px;height:18px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--navy);flex:none}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:3px;padding:13px 30px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid currentColor}
+.err{color:var(--red);font-size:14px;margin-bottom:10px}
+.done{border:1px solid var(--line);border-top:4px solid var(--navy);padding:24px;max-width:700px;background:var(--paper)}
+.done .no{font-family:"Noto Serif JP",serif;font-size:clamp(28px,5vw,38px);font-weight:900;color:var(--blue)}
+</style>
+  <div class="sec">
+    <h3 class="h">テーマ提案フォーム</h3>
+    <form id="tipForm" novalidate>
+      <div class="f"><label for="title">調べてほしいこと（ひとことで）<span class="req">必須</span></label>
+        <input type="text" id="title" maxlength="60" placeholder="例：なぜ地方のバス路線は減り続けるのか"></div>
+      <div class="f"><label for="body">きっかけ・問題意識<span class="req">必須</span></label>
+        <textarea id="body" placeholder="いつ・どこで何を見て疑問に思ったか。調べた先にどんな社会になってほしいか。"></textarea>
+        <small id="bodyLen">0 / 800字</small></div>
+      <div class="two">
+        <div class="f"><label for="pref">関係する地域<span class="req">必須</span></label><select id="pref"></select></div>
+        <div class="f"><label for="uni">大学名<span class="req">必須</span></label><input type="text" id="uni" placeholder="例：早稲田大学"></div>
+      </div>
+      <fieldset class="f"><legend>分野</legend><div class="chips" id="cats"></div></fieldset>
+      <fieldset class="f"><legend>参加のしかた</legend>
+        <div class="mode">
+          <label><b><input type="radio" name="mode" value="バディ" checked>記者とバディを組む</b><span>実名で参加。取材に同行し、紙面の「学生手帳」欄に問題意識を書きます</span></label>
+          <label><b><input type="radio" name="mode" value="一任">アイデアだけ出す</b><span>匿名でも可。調査は記者に一任します</span></label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <div class="f"><label for="name">お名前<span class="req" id="nameReq">必須</span></label><input type="text" id="name"></div>
+        <div class="f"><label for="mail">大学のメールアドレス<span class="req">必須</span></label><input type="email" id="mail" placeholder="○○@○○.ac.jp"><small>在学確認のため。ac.jp のアドレスのみ受け付けます</small></div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit">この内容で提案する</button>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="note">受付番号</div>
+      <div class="no" id="doneNo"></div>
+      <p id="doneMsg"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again" type="button">もう1件提案する</button><a class="btn ghost" href="#desk">記者デスクで見る</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.cand{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start}
+.cand .n{font-family:"Noto Serif JP",serif;font-size:28px;font-weight:900;color:var(--blue);line-height:1}
+.cand h4{margin:0 0 4px;font-size:18px;font-family:"Noto Serif JP",serif;line-height:1.4}
+.cand .m{font-size:13px;color:var(--sub)}
+.cand .bar{height:8px;background:var(--paper);margin-top:8px;border:1px solid var(--line)}
+.cand .bar i{display:block;height:100%;background:var(--navy);transition:width .5s}
+.cand .pct{font-size:13px;color:var(--sub);margin-top:2px}
+.vbtn{border:1px solid var(--navy);color:var(--blue);background:var(--bg);border-radius:3px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.vbtn[aria-pressed=true]{background:var(--navy);color:#fff}
+.side{border-top:4px solid var(--red);background:var(--paper);padding:18px 20px;align-self:start;position:sticky;top:64px}
+.side h4{font-family:"Noto Serif JP",serif;margin:0 0 8px;font-size:18px}
+.side .big{font-family:"Noto Serif JP",serif;font-size:44px;font-weight:900;line-height:1.1}
+.side ol{padding-left:1.3em;margin:8px 0 0;font-size:14px}
+</style>
+<section class="view" id="v-vote"><div class="wrap">
+  <div class="lead">
+    <span class="kicker">2027年度 第1期</span>
+    <h2>記者が選んだ10のテーマ。<br>調べるのは、あなたが選ぶ3つ。</h2>
+    <p>全国から届いた提案の中から、記者が候補を10本に絞りました。X（旧Twitter）とこのページで投票を受け付け、上位のテーマを若手記者と提案者のバディが1年かけて調査します。</p>
+  </div>
+  <div class="sec vgrid">
+    <div>
+      <div class="note" style="margin-bottom:8px">表示しているテーマと票数は説明用のサンプルです。</div>
+      <div id="cands"></div>
+    </div>
+    <aside class="side" aria-live="polite">
+      <h4>あなたの投票</h4>
+      <div class="big"><span id="left">3</span><span style="font-size:18px">票 残り</span></div>
+      <ol id="mine"></ol>
+      <p class="note" style="margin-top:12px">投票締め切り 2027年1月31日。結果は2月第1日曜日の紙面で発表します。</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.deskTop{padding:30px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--navy);border-bottom:1px solid var(--line);margin-bottom:18px}
+.stats button{background:none;border:0;border-right:1px solid var(--line);padding:10px 14px;text-align:left;cursor:pointer;min-height:44px}
+.stats button:last-child{border-right:0}
+.stats button[aria-pressed=true]{background:var(--paper);box-shadow:inset 0 -3px 0 var(--red)}
+.stats b{display:block;font-family:"Noto Serif JP",serif;font-size:clamp(24px,4vw,32px);font-weight:900;line-height:1.2}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats button{border-bottom:1px solid var(--line)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools select,.tools input{width:auto;flex:1 1 200px}
+.tip{border-top:1px solid var(--line);padding:16px 0}
+.tip.new h3::before{content:"NEW";font-family:"Noto Sans JP",sans-serif;font-size:11px;background:var(--red);color:#fff;padding:1px 6px;margin-right:8px;vertical-align:3px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub);margin-bottom:4px}
+.tag{border:1px solid var(--line);padding:0 8px;white-space:nowrap}
+.tip h3{font-size:19px;margin-bottom:4px}
+.tip p{margin:0 0 10px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts button{border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:6px 12px;cursor:pointer;min-height:40px;font-size:14px}
+.acts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.acts .memo{flex:1 1 220px;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);min-height:40px}
+.empty{border:1px dashed var(--line);padding:32px;text-align:center;color:var(--sub)}
+</style>
+<section class="view" id="v-desk"><div class="wrap">
+  <div class="deskTop">
+    <span class="kicker">記者専用</span>
+    <h2 style="font-size:clamp(26px,4vw,36px);font-weight:900">記者デスク</h2>
+    <p class="note" style="margin:6px 0 0;font-size:15px">届いた提案を読み、投票にかける10本を選ぶ画面です。何を候補にするか、最終判断は記者が行います。</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <select id="fPref" aria-label="地域で絞り込む"></select>
+    <input type="text" id="fq" placeholder="キーワードで検索" aria-label="キーワードで検索">
+  </div>
+  <div class="note" style="margin-bottom:6px">最初から入っている提案は説明用のサンプルです。</div>
+  <div id="list" style="padding-bottom:44px"></div>
+</div></section>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.cmp thead th{border-bottom:2px solid var(--navy);font-family:"Noto Serif JP",serif;font-size:16px}
+.cmp thead th:last-child{color:var(--blue)}
+.cmp td:first-child{font-weight:700;width:8em;color:var(--sub)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h4{font-family:"Noto Serif JP",serif;font-size:19px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.col ul{margin:0;padding-left:1.2em}.col li{margin-bottom:4px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--sub)}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-about"><div class="wrap">
+  <div class="lead">
+    <span class="kicker">しくみ</span>
+    <h2>変われ、学生。<br>変わるな、読売。</h2>
+    <p>記事を書くのは、これまでどおりプロの記者です。変わるのは、テーマの入口。地元を知る学生の問いを、選ぶ過程まで公開したうえで、全国紙の調査報道につなげます。</p>
+  </div>
+  <div class="sec">
+    <h3 class="h">従来の情報提供窓口との違い</h3>
+    <table class="cmp stack">
+      <thead><tr><th></th><th>従来の情報提供窓口</th><th>ユース・ジャーナリズム</th></tr></thead>
+      <tbody>
+        <tr><td>だれが送る</td><td>だれでも。身元は分からないことが多い</td><td>在学確認ができた大学生・大学院生</td></tr>
+        <tr><td>選び方</td><td>社内で判断。外からは見えない</td><td>記者が10本に絞り、公開投票で決める</td></tr>
+        <tr><td>その後</td><td>情報提供者は記事化まで関われない</td><td>提案者が記者とバディを組み、約1年調査に参加</td></tr>
+        <tr><td>紙面</td><td>通常のニュース面</td><td>毎週日曜の特集で進捗報告、「学生手帳」欄を併設</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec" style="padding-top:0">
+    <h3 class="h">参加する側にとって</h3>
+    <div class="cols">
+      <div class="col"><h4>若手記者</h4><ul><li>赴任したばかりの土地でも、地元の学生の視点が手に入る</li><li>学生に教える立場になり、自分の取材を見直せる</li><li>従来の調査報道と似たテーマなら統合して深める</li></ul></div>
+      <div class="col"><h4>学生</h4><ul><li>プロの取材を間近で見ながら、ジャーナリズムに関われる</li><li>問題意識を「学生手帳」欄で自分の言葉で書ける</li><li>自分のキャリアを考えるきっかけになる</li></ul></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="#post">テーマを提案する</a></p>
+  </div>
+</div></section>
+</main>
+
+<style>footer{background:var(--navy);color:#dfe6f2;padding:20px 0;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}</style>
+<footer><div class="wrap"><span>ユース・ジャーナリズム テーマ提案サイト（プロトタイプ）</span><span>チームはまべあ｜早稲田大学 企業連携ワークショップ</span></div></footer>
+
+<script>
+{
+const PREFS="北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県".split(",");
+const CATS=["交通・安全","地域・まちづくり","教育・大学","働き方","防災・環境","その他"];
+const ST=["新着","10選候補","調査中","見送り"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let seq=1006;
+let tips=[
+ {no:"YJ-1001",title:"なぜ地方のバス路線は減り続けるのか",body:"実家の町で高校へ行くバスが1日3本になった。部活帰りは家族の送迎頼み。運転手不足なのか、補助金の問題なのか知りたい。",pref:"秋田県",cat:"地域・まちづくり",mode:"バディ",name:"サンプル 太郎",uni:"早稲田大学",st:"10選候補",memo:"県の交通計画と照合中"},
+ {no:"YJ-1002",title:"ホームドアの設置はどの駅から、誰が決めているのか",body:"乗り換えに使う小さな駅にはホームドアがない。設置の優先順位の決め方を知りたい。",pref:"東京都",cat:"交通・安全",mode:"バディ",name:"サンプル 花子",uni:"早稲田大学",st:"10選候補",memo:""},
+ {no:"YJ-1003",title:"大学のサイバー攻撃、学生への説明はなぜ遅れたのか",body:"履修登録が数日止まったが、何が起きたか知らされたのは後になってから。他大学の対応と比べてほしい。",pref:"東京都",cat:"教育・大学",mode:"一任",name:"",uni:"非公開",st:"新着",memo:""},
+ {no:"YJ-1004",title:"深夜のコンビニ、ワンオペが当たり前になっている",body:"深夜帯は1人で店を回すのが普通。トラブルのとき頼れる人がいない。",pref:"大阪府",cat:"働き方",mode:"一任",name:"",uni:"非公開",st:"見送り",memo:"店舗・時期の具体情報がなく裏付けが取れない"},
+ {no:"YJ-1005",title:"豪雨のたびに冠水する通学路、対策が進まない理由",body:"大学前の道路が毎年冠水する。市に要望を出した学生もいるが変わっていない。",pref:"福岡県",cat:"防災・環境",mode:"バディ",name:"サンプル 次郎",uni:"九州の大学",st:"調査中",memo:"市の下水道計画を取材済み"}
+];
+const CANDS=[
+ ["なぜ地方のバス路線は減り続けるのか","秋田県","地域・まちづくり",1842],
+ ["ホームドアの設置順は誰が決めているのか","東京都","交通・安全",1610],
+ ["豪雨のたびに冠水する通学路","福岡県","防災・環境",138874],
+ ["地方の病院から産科が消えていく","島根県","地域・まちづくり",127540],
+ ["奨学金の返済に追われる20代","全国","教育・大学",1190],
+ ["観光客が増えた町で家賃が上がる","京都府","地域・まちづくり",962],
+ ["高校の部活動、地域移行は進んでいるか","長野県","教育・大学",874],
+ ["空き家が増える住宅団地のいま","北海道","地域・まちづくり",731],
+ ["外国人技能実習生が働く漁港","愛媛県","働き方",65540],
+ ["海ごみはどこから流れ着くのか","沖縄県","防災・環境",540]
+].map(([t,p,c,v],i)=>({i,t,p,c,v}));
+let picks=[],fSt="すべて";
+
+$("pref").innerHTML='<option value="">選んでください</option>'+PREFS.map(p=>`<option>${p}</option>`).join("");
+$("fPref").innerHTML='<option value="">すべての地域</option>'+PREFS.map(p=>`<option>${p}</option>`).join("");
+$("cats").innerHTML=CATS.map((c,i)=>`<label><input type="radio" name="cat" value="${c}" ${i===0?"checked":""}>${c}</label>`).join("");
+
+const VIEWS=["post","vote","desk","about"];
+function show(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"post";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="desk")render();if(v==="vote")renderVote();
+}
+window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
+
+const mode=()=>document.querySelector('input[name=mode]:checked').value;
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener("change",()=>{$("nameReq").textContent=mode()==="バディ"?"必須":"任意"}));
+$("body").addEventListener("input",e=>{$("bodyLen").textContent=`${e.target.value.length} / 800字`});
+
+$("tipForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=$("title").value.trim(),b=$("body").value.trim(),p=$("pref").value,m=mode(),u=$("uni").value.trim(),n=$("name").value.trim(),ml=$("mail").value.trim();
+  const errs=[];
+  if(!t)errs.push("調べてほしいこと");if(!b)errs.push("きっかけ・問題意識");if(b.length>800)errs.push("本文は800字以内");
+  if(!p)errs.push("地域");if(!u)errs.push("大学名");if(m==="バディ"&&!n)errs.push("お名前");
+  if(!/^\S+@\S+\.ac\.jp$/i.test(ml))errs.push("大学のメールアドレス（ac.jp）");
+  if(errs.length){$("err").textContent="入力してください："+errs.join("、");return}
+  $("err").textContent="";
+  const no="YJ-"+(seq++);
+  tips.unshift({no,title:t,body:b,pref:p,cat:document.querySelector('input[name=cat]:checked').value,mode:m,name:n,uni:u,st:"新着",memo:"",fresh:true});
+  $("doneNo").textContent=no;
+  $("doneMsg").textContent=m==="バディ"?"提案を受け付けました。候補に選ばれた場合、大学のメールアドレスに記者から連絡します。":"提案を受け付けました。調査は記者に一任となります。候補に選ばれると「今期の投票」に掲載されます。";
+  $("tipForm").hidden=true;$("done").hidden=false;count();
+});
+$("again").addEventListener("click",()=>{$("tipForm").reset();$("bodyLen").textContent="0 / 800字";$("nameReq").textContent="必須";$("tipForm").hidden=false;$("done").hidden=true});
+
+function renderVote(){
+  const tot=CANDS.reduce((s,c)=>s+c.v,0),max=Math.max(...CANDS.map(c=>c.v));
+  $("cands").innerHTML=CANDS.map((c,k)=>{const on=picks.includes(c.i);return `
+   <div class="cand"><div class="n">${k+1}</div>
+    <div><h4>${esc(c.t)}</h4><div class="m">${esc(c.p)}・${esc(c.c)}</div>
+     <div class="bar"><i style="width:${(c.v/max*100).toFixed(1)}%"></i></div><div class="pct">${c.v.toLocaleString()}票（${(c.v/tot*100).toFixed(1)}%）</div></div>
+    <button class="vbtn" data-i="${c.i}" aria-pressed="${on}">${on?"投票済み":"投票する"}</button></div>`}).join("");
+  $("left").textContent=3-picks.length;
+  $("mine").innerHTML=picks.map(i=>`<li>${esc(CANDS[i].t)}</li>`).join("");
+}
+$("cands").addEventListener("click",e=>{
+  const b=e.target.closest(".vbtn");if(!b)return;const c=CANDS[+b.dataset.i];
+  if(picks.includes(c.i)){picks=picks.filter(x=>x!==c.i);c.v--}
+  else if(picks.length<3){picks.push(c.i);c.v++}
+  CANDS.sort((a,b)=>b.v-a.v);renderVote();
+});
+
+function count(){$("newCnt").textContent=tips.filter(t=>t.st==="新着").length}
+function render(){
+  $("stats").innerHTML=ST.map(s=>`<button data-s="${s}" aria-pressed="${fSt===s}"><b>${tips.filter(t=>t.st===s).length}</b>${s}</button>`).join("");
+  const p=$("fPref").value,q=$("fq").value.trim();
+  const rows=tips.filter(t=>(fSt==="すべて"||t.st===fSt)&&(!p||t.pref===p)&&(!q||(t.title+t.body).includes(q)));
+  $("list").innerHTML=rows.length?rows.map(t=>`
+   <article class="tip${t.fresh?" new":""}" data-no="${esc(t.no)}">
+     <div class="meta"><span>${esc(t.no)}</span><span class="tag">${esc(t.pref)}</span><span class="tag">${esc(t.cat)}</span><span>${t.mode==="バディ"?esc(t.name)+"（"+esc(t.uni)+"）・バディ希望":"アイデアのみ・記者に一任"}</span></div>
+     <h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>
+     <div class="acts">${ST.map(s=>`<button data-st="${s}" aria-pressed="${t.st===s}">${s}</button>`).join("")}
+       <input class="memo" value="${esc(t.memo)}" placeholder="記者メモ" aria-label="記者メモ"></div>
+   </article>`).join(""):'<div class="empty">この条件の提案はありません</div>';
+  count();
+}
+$("stats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fSt=fSt===b.dataset.s?"すべて":b.dataset.s;render()});
+$("fPref").addEventListener("change",render);$("fq").addEventListener("input",render);
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-st]");if(!b)return;const t=tips.find(x=>x.no===b.closest(".tip").dataset.no);t.st=b.dataset.st;t.fresh=false;render()});
+$("list").addEventListener("change",e=>{if(!e.target.classList.contains("memo"))return;const t=tips.find(x=>x.no===e.target.closest(".tip").dataset.no);t.memo=e.target.value});
+
+count();show();
+}
+</script>
+</body>
+</html>
